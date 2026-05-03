@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: #020712;
+  color: #e9fbff;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(0, 229, 255, 0.16), transparent 26rem),
+    radial-gradient(circle at 85% 5%, rgba(0, 94, 255, 0.11), transparent 24rem),
+    linear-gradient(180deg, rgba(6, 23, 43, 0.88), #020712 46%, #06172b);
+  z-index: -2;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.045) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 75%);
+  z-index: -1;
+}
+
+::selection {
+  background: rgba(0, 229, 255, 0.32);
+}
+
+.glass {
+  border: 1px solid rgba(0, 229, 255, 0.22);
+  background: linear-gradient(145deg, rgba(6, 23, 43, 0.82), rgba(2, 7, 18, 0.82));
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(18px);
+}
+
+.focus-ring {
+  @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan;
+}
